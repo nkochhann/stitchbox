@@ -32,14 +32,17 @@
   "license": "MIT",
   "author": "Nícolas Kochhann",
   "type": "module",
-  "main": "index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "directories": {
     "test": "tests"
   },
   "exports": {
-    "types": "./dist/index.d.ts",
-    "import": "./dist/index.js",
-    "default": "./dist/index.js"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
   },
   "files": [
     "dist"
@@ -49,11 +52,13 @@
     "test:unit": "tsx --test ./tests/unit/*.test.ts",
     "test:types": "tsc -p tests/types/tsconfig.json",
     "build": "tsc",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "lint:package": "publint"
   },
   "devDependencies": {
     "@types/node": "^26.6.3",
     "expect-type": "^1.4.0",
+    "publint": "^0.3.25",
     "tsx": "^4.23.13",
     "typescript": "^7.0.2"
   }
